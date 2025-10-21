@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTI.UNAI - zefan rafelito halomoan hutagaol</title>
+   
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: #001a33;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #007bff, #00bfff);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .fti-logo {
+            height: 50px;
+            border-radius: 12px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        /* Navigasi */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e3f2fd;
+            font-weight: 500;
+            transition: color 0.3s, background 0.3s;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #0056b3;
+            color: #ffffff;
+        }
+
+        .menu {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 50px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #003366;
+        }
+
+        .hero-text h1 span {
+            color: #007bff;
+        }
+
+        .hero-text p {
+            color: #022b46;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* Tombol */
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 2px solid #007bff;
+            color: #007bff;
+        }
+
+        .btn-secondary:hover {
+            background: #007bff;
+            color: #fff;
+        }
+
+        /* Foto Profil */
+        .hero-image img {
+            width: 300px;
+            height: 300px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            border: 5px solid rgba(0, 123, 255, 0.4); 
+            box-shadow: 0 10px 30px rgba(0, 123, 255, 0.3); 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        }
+
+        .hero-image img:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25); 
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #007bff, #00bfff);
+            color: #ffffff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        .social {
+            margin-top: 10px;
+        }
+
+        .social a {
+            color: #e3f2fd;
+            font-size: 20px;
+            margin: 0 10px;
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        .social a:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+       
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: #007bff;
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu {
+                display: block;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1; /* menempatkan gambar di atas di mobile */
+            }
+
+            .hero-image img {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo-container">
+                <a href="index.html" class="logo">FTI.UNAI</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="MyHollyday.html">MyHoliday</a></li>
+                <li><a href="registration.html">Registration</a></li>
+            </ul>
+            <div class="menu" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Saya <span>zefan rafelito halomoan hutagaol</span></h1>
+                    <p>
+                        Saya adalah seorang mahasiswa Ilmu Komputer di Universitas Advent Indonesia (UNAI) yang bersemangat dalam pengembangan web dan teknologi terbaru. Saya berkomitmen untuk terus belajar dan berkontribusi pada dunia teknologi melalui proyek-proyek inovatif.
+                    </p>
+                </div>
+                <div class="hero-image">
+                    <img src="foto profile.jpg" alt="Foto Joedy Noni">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 zefan rafelito halomoan hutagaol</p>
+            <div class="social">
+                <a href="https://github.com/username" title="GitHub" target="_blank">🐱</a>
+                <a href="https://www.facebook.com/share/1GKnbj5v3t/" title="LinkedIn" target="_blank">💼</a>
+                <a href="https://x.com/jojooo220305?t=LRxJR8WTz4E-VpOz7NIt_Q&s=09" title="Twitter" target="_blank">🐦</a>
+                <a href="https://www.instagram.com/joedynotty__?igsh=MWIyZDk1c3ZzcWFncQ==" title="Instagram" target="_blank">📷</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

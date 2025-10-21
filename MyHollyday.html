@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Holiday - zefan rafelito halomoan hutagaol </title>
+   
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #0033cc, #00aaff, #99ccff);
+            background-attachment: fixed;
+            color: #0a0a0a;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        header {
+            background: linear-gradient(90deg, #001f3f, #0055ff);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0, 128, 255, 0.6);
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #99ccff;
+            text-decoration: none;
+            text-shadow: 0 0 10px #00aaff;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #cce6ff;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { 
+            color: #00ccff; 
+            text-shadow: 0 0 8px #33ffff;
+        }
+        .contact-btn {
+            background: linear-gradient(90deg, #0044ff, #00ccff);
+            color: #fff !important;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .contact-btn:hover {
+            background: linear-gradient(90deg, #00ccff, #0044ff);
+            transform: scale(1.05);
+        }
+        .menu { display: none; cursor: pointer; font-size: 24px; color: #00ccff; }
+
+        .gallery-section {
+            padding: 100px 0 50px;
+            min-height: 100vh;
+        }
+
+        .gallery-container {
+            background: linear-gradient(180deg, rgba(240,248,255,0.95), rgba(220,235,255,0.95));
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 128, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #0047b3;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 0 8px rgba(0,102,255,0.6);
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #005ce6;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .gallery-item {
+            flex: 1 1 300px;
+            max-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,102,255,0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-7px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,128,255,0.6);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            background: linear-gradient(90deg, #001f4d, #004d99);
+            color: #cce6ff;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            text-shadow: 0 0 5px #00ccff;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #001f3f, #0044cc);
+            color: #cce6ff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 -2px 10px rgba(0,128,255,0.3);
+        }
+
+        .social {
+            margin-top: 10px;
+        }
+
+        .social a {
+            color: #00ccff;
+            font-size: 20px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social a:hover {
+            color: #66ffff;
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { 
+                display: none; 
+                position: fixed; 
+                top: 60px; 
+                left: 0; 
+                width: 100%; 
+                background: linear-gradient(180deg, #e6f0ff, #cce0ff);
+                flex-direction: column; 
+                padding: 20px; 
+                border-top: 3px solid #00aaff;
+            }
+            .nav-links.active { display: flex; }
+            .menu { display: block; }
+            .gallery-item { flex: 1 1 100%; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">zefan rafelito halomoan hutagaol</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html"class="active">Home</a></li>
+                <li><a href="about.html"class="active">About</a></li>
+                <li><a href="MyHollyday.html" class="active">MyHollyday</a></li>
+                 <li><a href="registration.html" class="active">Registration</a></li>
+            </ul>
+            <div class="menu" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-container">
+                <h1>My Holiday </h1>
+                <h2>Liburanku</h2>
+                 liburan yang tidak biasa bagi saya adalah ketika Saya selama liburan semester. Saya Berkeliling Sumatera Utara,Bali,Ntt,Bromo dan jogjakarta. 
+
+                    </p>
+                    <p>
+                        Disana saya mengunjungi berbagai tempat wisata yang indah dan bersejarah. Salah satu momen yang paling berkesan adalah ketika saya mendaki Gunung Bromo di Jawa Timur. Pemandangan matahari terbit dari puncak gunung tersebut sungguh menakjubkan dan memberikan pengalaman spiritual yang mendalam bagi saya.
+                        dan saya juga mengunjungi pantai-pantai eksotis di Bali dan NTT yang menawarkan keindahan alam bawah laut yang luar biasa. Saya juga berkesempatan untuk belajar tentang budaya lokal dan berinteraksi dengan penduduk setempat yang ramah.
+                        liburan ini tidak hanya memberikan saya kesempatan untuk bersantai dan menikmati keindahan alam, tetapi juga memperluas wawasan saya tentang keberagaman budaya di Indonesia. Saya merasa sangat beruntung dapat mengalami liburan yang begitu berkesan dan tidak biasa ini.
+                    </p>
+                </div>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="bromo.jpg" alt="Holiday 1">
+                        <div class="gallery-caption"> Gunung bromo</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="candi borobudur.jpg" alt="Holiday 2">
+                        <div class="gallery-caption">candi borobudur</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="danau toba.jpg" alt="Holiday 3">
+                        <div class="gallery-caption">Pulau Sumatera</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="makanan.jpg" alt="Holiday 4">
+                        <div class="gallery-caption">makanan</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="raja ampat.jpg" alt="Holiday 5">
+                        <div class="gallery-caption">raja ampat</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="ubud bali.jpg" alt="Holiday 6">
+                        <div class="gallery-caption">ubud bali</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="Pulau Padar, Taman Nasional Komodo.jpg" alt="Holiday 7">
+                        <div class="gallery-caption">Pulau Komodo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 zefan rafelito halomoan hutagaol</p>
+            <div class="social"></div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

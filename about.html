@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Saya - Zefan rafelito halomoan hutagaol</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #007BFF; /* biru lembut */
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: #001f3f; /* biru gelap */
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #33aaff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .logo:hover {
+            color: #00c8ff;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #5dc0ff;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover, 
+        .nav-links a.active { 
+            color: #00c8ff; 
+        }
+        
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #00aaff;
+        }
+        
+        .contact-btn {
+            background: #0044cc;
+            color: #ffffff !important;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        
+        .menu { 
+            display: none; 
+            cursor: pointer; 
+            font-size: 24px; 
+            color: #33aaff;
+        }
+        
+        .about-section {
+            padding: 100px 0 50px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .about-container {
+            background: rgba(0, 0, 50, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 123, 255, 0.2);
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        
+        .profile-image {
+            flex-shrink: 0;
+        }
+        
+        .profile-image img {
+            width: 200px;
+            height: 267px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+            border: 3px solid #009dff;
+            transition: transform 0.3s;
+        }
+        
+        .profile-image img:hover {
+            transform: scale(1.02);
+        }
+        
+        .about-content {
+            flex-grow: 1;
+        }
+        
+        .about-content h1 { 
+            font-size: 32px; 
+            color: #33aaff; 
+            margin-bottom: 10px; 
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .about-content h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #009dff;
+        }
+        
+        .about-content h2, 
+        .about-content h3, 
+        .about-content h4, 
+        .about-content h5, 
+        .about-content h6 {
+            color: #66ccff;
+        }
+        
+        .about-content p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #d0eaff;
+        }
+        
+        ul, ol { 
+            margin-left: 20px; 
+            margin-bottom: 20px; 
+        }
+        
+        li { 
+            margin-bottom: 8px; 
+            line-height: 1.5; 
+            color: #b3e0ff; 
+        }
+        
+        ul li { 
+            list-style-type: '💧 '; 
+        }
+        
+        ol li { 
+            list-style-type: decimal; 
+        }
+        
+        footer {
+            background: #001a33;
+            color: #66ccff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        .social { 
+            margin-top: 10px; 
+        }
+        
+        .social a { 
+            color: #00c8ff; 
+            font-size: 18px; 
+            margin: 0 10px; 
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .social a:hover { 
+            color: #33aaff; 
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links { 
+                display: none; 
+                position: fixed; 
+                top: 60px; 
+                left: 0; 
+                width: 100%; 
+                background: #003366; 
+                flex-direction: column; 
+                padding: 20px; 
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+            
+            .nav-links.active { 
+                display: flex; 
+            }
+            
+            .menu { 
+                display: block; 
+            }
+            
+            .about-container { 
+                flex-direction: column; 
+                align-items: center; 
+                text-align: center; 
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">zefan rafelito halomoan hutagaol</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html"class="active">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="MyHollyday.html" class="active">MyHollyday</a></li>
+                <li><a href="registration.html" class="active">Registration</a></li>  
+             </ul>
+            <div class="menu" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-container">
+                <div class="profile-image">
+                    <img src="foto profile.jpg" alt="Foto Joedy Noni">
+                </div>
+                <div class="about-content">
+                    <h1>Tentang Saya</h1>
+                    <p>Saya adalah mahasiswa yang sedang belajar membuat website sederhana menggunakan HTML dan CSS.
+                        Di UNIVERSITAS ADVENT INDONESIA, Fakultas Teknologi Informasi jurusan Sistem Informasi
+                    </p>
+                    
+                    <h2>Siapa Saya?</h2>
+                    <h3>Latar Belakang</h3>
+                    <p>halo nama saya zefan rafelito halomoan hutagaol, saya lahir di jakarta pada tanggal 5 agustus 2005. saya adalah seorang mahasiswa semester 3 di universitas advent indonesia, fakultas teknologi informasi jurusan sistem informasi. saya memiliki minat yang besar dalam pengembangan web dan teknologi terbaru.</p>
+                    </p>
+                    
+                    <h2>Hobi Saya</h2>
+                    <h4>Aktivitas di Luar Ruangan</h4>
+                    <ol>
+                        <li>Bermain Game</li>
+                        <li>Olahraga</li>
+                        <li>staycation</li>
+                        <li>Berkeliling Sumatera</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 zefan rafelito halomoan hutagaol</p>
+            <div class="social">
+                                
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
